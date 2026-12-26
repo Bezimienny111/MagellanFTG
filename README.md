@@ -2,7 +2,17 @@
 
 A For the Glory adaptation of [Inferis/Magellan](https://github.com/Inferis/Magellan), with restored build dependencies and native FTG province data support.
 
-This is a preview release of the map tools. The graphical application is a map viewer; a click-to-edit scenario editor is planned separately.
+## Kettler 1.2 Preview · Windows x64
+
+[Download the portable editor](https://github.com/Bezimienny111/MagellanFTG/releases/download/kettler-v1.2.0-preview.1/Kettler-1.2-preview-windows-x64.zip) · [English guide](Kettler/README.en.md) · [Polski](Kettler/README.md)
+
+Extract the entire ZIP into a writable folder and run **Kettler.exe**. You need .NET Framework 4.8 and your own For the Glory mod. The portable build starts in English. Use **PL** to switch to Polish.
+
+* **Scenario** — open a scenario under `Scenarios` to edit ownership, cities, countries and scenario data.
+* **Map** — double-click a province to edit its borders, terrain, shading or object positions. Open `Map\id.tbl` for map editing only.
+* **Save copy** — press **Ctrl+S** and give your new mod a unique folder name. Reopen that copy and test it in FTG.
+
+To build the editor from the repository root in Windows PowerShell, run `.\Kettler\build.ps1 -Rebuild -Package`. The ZIP is written to `artifacts`. Integration tests require local Gloriana_WatK4 and Gloriana_1337 fixtures. Run `.\Kettler\build.ps1 -Test -Mods 'C:\path\to\For The Glory\Mods'` to use them.
 
 ## FTG support
 
@@ -76,7 +86,7 @@ Earlier integration runs passed 20 checks, including native text preservation, e
 
 On 13 November 2026 the user reported loading an FTG test scenario containing 144 added 16 x 16 provinces, IDs 2020-2163, and seeing the new island in game. A previous crash while starting that scenario remains unexplained. This release is a preview; the full province range has not been validated in game.
 
-The scenario editor plan is saved in [SCENARIO_EDITOR_PLAN.md](SCENARIO_EDITOR_PLAN.md). It is a roadmap, not an implemented feature.
+The [original scenario editor plan](SCENARIO_EDITOR_PLAN.md) records the design. See the [Kettler guide](Kettler/README.en.md) for implemented editing workflows and limitations.
 
 ## Upstream and restored sources
 

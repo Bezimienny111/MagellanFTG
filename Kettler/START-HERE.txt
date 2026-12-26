@@ -1,0 +1,26 @@
+KETTLER 1.2 PREVIEW  /  FOR THE GLORY
+
+1. Extract the entire ZIP into a writable folder on 64-bit Windows.
+   Keep Kettler.exe, the three DLLs and Kettler.lang together.
+   You need .NET Framework 4.8 and your own For the Glory mod.
+2. Run Kettler.exe. The file picker opens first. Browse to your mod.
+   Choose Scenarios\*.eeg or *.eug for both editors.
+   Choose Map\id.tbl for map editing only.
+3. Try one small change.
+   Scenario  | Click a settled province. Open City, change Population
+             | and press Ctrl+Enter.
+   Map       | Double-click a province. Choose Edit shape and borders.
+             | Drag a shared border. Enter accepts the preview.
+             | Esc cancels it. Ctrl+Z undoes an applied edit.
+4. Open Changes and check the warnings. Press Ctrl+S to save a copy.
+   In the game's Mods folder, enter a new name such as TestMap_01.
+   Kettler creates a folder and a matching mod_TestMap_01.txt file.
+5. Reopen the copy to verify it. Select the new mod in the FTG launcher
+   and test the scenario before using it for a campaign.
+
+The original stays open after export. Map edits affect all scenarios
+in the exported mod. Keep backups. This is a preview build.
+
+Read README.en.md for tools, shortcuts, export limits and troubleshooting.
+Use PL in the toolbar for Polish. The Polish guide is README.pl.md.
+Source and issues at https://github.com/Bezimienny111/MagellanFTG

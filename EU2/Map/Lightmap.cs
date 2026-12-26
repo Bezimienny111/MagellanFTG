@@ -103,7 +103,7 @@ namespace EU2.Map
 			this.idmap = idmap;
 			this.volatiledecompression = false;
 
-			Size sz = CoordMap.ActualToZoomedBlocks( BaseSize );
+			Size sz = SizeBlocks;
 			blocks = new GenericMapBlock[sz.Width*sz.Height];
 		}
 
@@ -119,7 +119,7 @@ namespace EU2.Map
 		#region IO
 		public void ReadFrom( BinaryReader reader ) {
 			// Calculate the number of blocks to read. This depends on the zoomlevel.
-			int blockcount = ((BaseWidth >> (5+zoom)) * (BaseHeight >> (BlockFactor+zoom)));
+			int blockcount = SizeBlocks.Width * SizeBlocks.Height;
 
 			blocks = new GenericMapBlock[blockcount];
 			int offsetStart = 0, offsetEnd = 0;
@@ -148,7 +148,7 @@ namespace EU2.Map
 
 		public void ReadFrom2( BinaryReader reader ) {
 			// Calculate the number of blocks to read. This depends on the zoomlevel.
-			int blockcount = ((BaseWidth >> (5+zoom)) * (BaseHeight >> (BlockFactor+zoom)));
+			int blockcount = SizeBlocks.Width * SizeBlocks.Height;
 
 			int[] offsets = new int[blockcount+1];
 			for ( int i=0; i<=blockcount; ++i ) {
@@ -615,7 +615,8 @@ namespace EU2.Map
 		}
 
 		public Size SizeBlocks {
-			get { return new Size( BaseWidth >> (BlockFactor+zoom), BaseHeight >> (BlockFactor+zoom) ); }
+			// FTG lightmaps 4 and 5 include a partial final row of blocks.
+			get { return new Size( BaseWidth >> (BlockFactor+zoom), (Size.Height + BlockSize - 1) >> BlockFactor ); }
 		}
 
 		public int GetBlockIndex( Point location ) {
