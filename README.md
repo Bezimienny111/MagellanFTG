@@ -4,6 +4,8 @@ A For the Glory adaptation of [Inferis/Magellan](https://github.com/Inferis/Mage
 
 ## Kettler 1.2 Preview · Windows x64
 
+[Eight illustrated tutorials](Kettler/Tutorials.en.md) · [Osiem ćwiczeń po polsku](Kettler/Tutorials.pl.md)
+
 [Download the portable editor](https://github.com/Bezimienny111/MagellanFTG/releases/download/kettler-v1.2.0-preview.1/Kettler-1.2-preview-windows-x64.zip) · [English guide](Kettler/README.en.md) · [Polski](Kettler/README.md)
 
 Extract the entire ZIP into a writable folder and run **Kettler.exe**. You need .NET Framework 4.8 and your own For the Glory mod. The portable build starts in English. Use **PL** to switch to Polish.

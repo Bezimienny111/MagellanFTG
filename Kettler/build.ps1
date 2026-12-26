@@ -30,10 +30,11 @@ if ($Package) {
     New-Item -ItemType Directory -Force $release | Out-Null
     $files = @('Kettler.exe') + $libraries
     foreach ($file in $files) { Copy-Item "bin\$file" -Destination $release -Force }
-    Copy-Item 'README.md' -Destination "$release\README.pl.md" -Force
-    Copy-Item 'README.en.md','START-HERE.txt' -Destination $release -Force
+    $guides = 'README.md','README.en.md','Tutorials.en.md','Tutorials.pl.md','START-HERE.txt'
+    Copy-Item -LiteralPath $guides -Destination $release -Force
     [IO.File]::WriteAllText((Join-Path (Resolve-Path $release).Path 'Kettler.lang'), 'en')
-    $files += 'README.pl.md','README.en.md','START-HERE.txt','Kettler.lang'
+    $files += $guides
+    $files += 'Kettler.lang'
     $paths = $files | ForEach-Object {Join-Path $release $_}
     Compress-Archive -LiteralPath ($paths + (Join-Path $PSScriptRoot 'screenshots')) -DestinationPath "$release.zip" -Force
     Write-Host "Portable ZIP: $release.zip"

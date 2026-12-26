@@ -22,5 +22,6 @@ The original stays open after export. Map edits affect all scenarios
 in the exported mod. Keep backups. This is a preview build.
 
 Read README.en.md for tools, shortcuts, export limits and troubleshooting.
-Use PL in the toolbar for Polish. The Polish guide is README.pl.md.
+Open Tutorials.en.md in a Markdown viewer for eight illustrated exercises.
+Use PL in the toolbar for Polish. Read README.md and Tutorials.pl.md in Polish.
 Source and issues at https://github.com/Bezimienny111/MagellanFTG

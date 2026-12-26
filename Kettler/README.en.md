@@ -1,5 +1,7 @@
 # Kettler 1.2 Preview
 
+**[Try eight illustrated tutorials](Tutorials.en.md)** · [Change control and diplomacy](Tutorials.en.md#scenario-exercises) · [Draw a border and split a province](Tutorials.en.md#map-exercises)
+
 Kettler edits maps and scenarios in For the Glory mods. Extract the entire ZIP on 64-bit Windows with .NET Framework 4.8. Keep the three DLLs alongside Kettler.exe. The editor uses Magellan FTG and SharpZipLib.
 
 ## Getting started

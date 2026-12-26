@@ -1,5 +1,7 @@
 # Kettler 1.2 Preview
 
+**[Osiem ćwiczeń ze zrzutami ekranu](Tutorials.pl.md)** · [Kontrola i dyplomacja](Tutorials.pl.md#1-kontrola) · [Rysowanie i podział prowincji](Tutorials.pl.md#5-linia-i-pędzel)
+
 Graficzny edytor modów For the Glory dla 64-bitowego Windows z .NET Framework 4.8. Oba moduły korzystają z jednej mapy, jednej historii zmian i jednego eksportu. Kettler używa bibliotek Magellan FTG i SharpZipLib.
 
 Przycisk **EN** w prawym górnym rogu przełącza interfejs na angielski, a **PL** przywraca polski. Wybór jest zapisywany w pliku Kettler.lang obok programu. Wartości zapisane w modzie, nazwy własne i słowa kluczowe FTG zachowują oryginalną pisownię. [English guide](README.en.md)
