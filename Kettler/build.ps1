@@ -35,6 +35,6 @@ if ($Package) {
     [IO.File]::WriteAllText((Join-Path (Resolve-Path $release).Path 'Kettler.lang'), 'en')
     $files += 'README.pl.md','README.en.md','START-HERE.txt','Kettler.lang'
     $paths = $files | ForEach-Object {Join-Path $release $_}
-    Compress-Archive -LiteralPath $paths -DestinationPath "$release.zip" -Force
+    Compress-Archive -LiteralPath ($paths + (Join-Path $PSScriptRoot 'screenshots')) -DestinationPath "$release.zip" -Force
     Write-Host "Portable ZIP: $release.zip"
 }

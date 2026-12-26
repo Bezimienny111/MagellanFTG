@@ -11,7 +11,13 @@ Open a mod's .eeg or .eug file under Scenarios. You can also open Map\id.tbl for
 ## First scenario edit
 
 1. Open a file such as `Mods\MyMod\Scenarios\Campaign.eeg`. Select **Scenario** and click a province with a city.
+
+   ![Byzantion selected in the Scenario editor. The Province tab shows owner, control and scenario overrides.](screenshots/01-Scenario.png)
+
 2. Select **City**, note the population and increase it by 100. Press **Ctrl + Enter** to apply.
+
+   ![City tab for Konstantinoupolis. The Population field shows 100000 before the edit.](screenshots/02-City.png)
+
 3. Open **Changes** and check the province, the old and new values, and any warnings. Try **Ctrl + Z** and **Ctrl + Y** to undo and redo the change.
 4. Press **Ctrl + S**. In the game's `Mods` folder, type a new folder name such as `MyMod_Test01` and confirm. Kettler creates `MyMod_Test01\` and `mod_MyMod_Test01.txt` alongside the original.
 5. Use **Open** to load the scenario from the new folder. Verify the population, then select the exported mod in the game launcher and load the scenario.
@@ -20,19 +26,36 @@ Open a mod's .eeg or .eug file under Scenarios. You can also open Map\id.tbl for
 
 Double-click a province in selection mode or choose **Edit province appearance** below its name. The **Map** module opens the same menu.
 
-- **Edit shape and borders** zooms to the province. Drag a white handle or move any shared border.
-- **Change terrain** shows available land types. Click to apply a terrain type. This affects gameplay. Colours represent terrain in the editor.
-- **Paint shading** lightens or darkens the original map artwork. Strength sets the change per stroke. The brush stays within the selected province by default.
+![Krakow selected on the map with the five province appearance tools in the right panel.](screenshots/03-Province-appearance.png)
+
+- [**Edit shape and borders**](#move-a-border) zooms to the province and shows handles along its edges.
+- [**Change terrain**](#change-terrain) sets the land type used in gameplay.
+- [**Paint shading**](#paint-shading) adjusts the brightness of the map artwork.
 - **Place objects** lets you set their locations on the map.
 - **Other province details** opens geographical and economic fields.
 
 Use **‹ Appearance** to return to the menu. Esc cancels an active preview first, then returns to the menu. Ctrl + Z undoes a change. Save copy creates a new mod. Map changes affect every scenario in that copy.
+
+### Change terrain
+
+Choose **Change terrain** and click a land type to apply it immediately. The check mark shows the current choice. In the example, Krakow is **Forest**. Press **Ctrl + Z** to undo a change.
+
+![Terrain panel with Forest checked and the surrounding provinces coloured by terrain.](screenshots/04-Terrain.png)
+
+### Paint shading
+
+Choose **Paint shading**, then **Lighten** or **Darken**. Set **Radius** for the brush size and **Strength** for the change per stroke. Leave **Selected province only** checked to protect neighbouring provinces. Drag on the map to paint.
+
+![Krakow isolated for shading with Lighten selected and the brush restricted to the province.](screenshots/05-Shading.png)
 
 ## Move a border
 
 1. Choose **Map → Edit shape and borders**. Zoom in on the shared edge. Set the reach in native pixels before selecting the segment.
 2. Drag the boundary. The editor detects the two provinces automatically. Drag the white handles to refine the curve. Grey endpoints remain fixed.
 3. The dashed line marks the original edge. Stripes identify the pixels that will switch sides. Check the two IDs and pixel count in the preview.
+
+   ![Preview of a 382-pixel change between Sandomierz and Krakow. White handles shape the striped area.](screenshots/06-Border-preview.png)
+
 4. Press **Enter** to apply or **Esc** to cancel. **Ctrl + Z** undoes an entire move. This tool works between two defined provinces, including land and sea. It leaves third-party IDs untouched.
 
 ## Draw and split provinces

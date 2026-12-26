@@ -11,9 +11,15 @@ Przycisk **EN** w prawym górnym rogu przełącza interfejs na angielski, a **PL
 3. Do pracy z samą mapą wybierz „Map\id.tbl” danego moda. Moduł scenariusza będzie wtedy wyłączony. Ponownie otwórz plik scenariusza, aby pracować w obu modułach.
 4. Wyszukaj prowincję po nazwie lub ID. Tag kraju, np. BYZ, prowadzi do stolicy. Lewy przycisk wybiera, prawy lub środkowy przesuwa mapę, kółko zmienia skalę. Kliknięcie minimapy przenosi widok.
 
+Zrzuty pokazują angielską wersję Kettlera ze scenariuszem 1337. Wybierz **PL** w prawym górnym rogu, aby przełączyć interfejs na polski.
+
+![Edytor scenariusza z zaznaczoną prowincją Byzantion. Po prawej widać właściciela, kontrolę i ustawienia prowincji.](screenshots/01-Scenario.png)
+
 ## Wygląd prowincji
 
 Kliknij dwukrotnie prowincję w trybie wyboru lub użyj **Edytuj wygląd prowincji** pod jej nazwą. W module **Mapa** od razu zobaczysz te działania.
+
+![Kraków na mapie i pięć narzędzi do edycji wyglądu prowincji w prawym panelu.](screenshots/03-Province-appearance.png)
 
 - **Zmień kształt i granice** przybliża prowincję i oznacza uchwyty białymi punktami. Przeciągnij krawędź i zatwierdź podgląd.
 - **Zmień rodzaj terenu** pokazuje typy gruntu dla lądu. Kliknięcie stosuje wybór i wpływa na warunki rozgrywki. Kolory służą do podglądu terenu.
@@ -23,9 +29,23 @@ Kliknij dwukrotnie prowincję w trybie wyboru lub użyj **Edytuj wygląd prowinc
 
 Przycisk **‹ Wygląd prowincji** wraca do listy działań. **Esc** najpierw anuluje aktywny podgląd, potem cofa do menu. Pola formularza są stosowane przy zmianie zakładki. **Ctrl + Z** cofa zmianę. **Zapisz kopię** tworzy nowy mod. Edycja mapy wpływa na wszystkie scenariusze w tej kopii.
 
+### Zmiana terenu
+
+Po wybraniu **Zmień rodzaj terenu** kliknij typ terenu, aby od razu go zastosować. Znacznik przy **Forest** wskazuje, że teren Krakowa to las. Zmianę cofniesz skrótem **Ctrl + Z**.
+
+![Panel typów terenu z zaznaczonym lasem i mapą okolic Krakowa.](screenshots/04-Terrain.png)
+
+### Malowanie cieniowania
+
+Wybierz **Maluj cieniowanie**, ustaw promień i siłę pędzla, a następnie przeciągnij po mapie. Pozostaw zaznaczoną opcję **Selected province only**, aby chronić sąsiednie prowincje.
+
+![Rozjaśnianie mapy z pędzlem ograniczonym do obszaru Krakowa.](screenshots/05-Shading.png)
+
 ## Scenariusz
 
 Panel ma trzy zakładki. **Prowincja** zawiera przynależność i nadpisania, **Miasto** obejmuje ludność i zabudowę, a **Źródła** wskazują dokumenty i jednostki. Zmiana zakładki stosuje wpisane wartości.
+
+![Zakładka Miasto z nazwą Konstantinoupolis, liczbą ludności, poziomem fortu i budynkami.](screenshots/02-City.png)
 
 Właściciel i kontrolujący to osobne pola. Własność przenosi blok miasta, a wojska zachowują przynależność do swojego kraju. W polach „Narodowa” i „Roszczenia” wpisuj tagi oddzielone spacjami. Przed przeniesieniem stolicy ustaw „Stolica” na „yes” w innym mieście dotychczasowego właściciela.
 
@@ -40,6 +60,9 @@ Ustaw ludność, poziom fortu od 0 do 6, budynki i manufakturę. Przypisanie nie
 1. Otwórz **Mapa → Zmień kształt i granice**. Przybliż widok kółkiem. Zasięg w pikselach określa długość odcinka po każdej stronie miejsca kliknięcia.
 2. Przeciągnij krawędź między sąsiadami. Program automatycznie rozpoznaje oba ID. Białe uchwyty pozwalają dopracować kształt. Szare końce pozostają nieruchome.
 3. Przerywana linia pokazuje dotychczasową granicę. Paski oznaczają piksele, które zmienią przynależność. Sprawdź oba ID i liczbę zmienianych pikseli.
+
+   ![Podgląd przesunięcia granicy między Sandomierzem a Krakowem. Paski wskazują 382 piksele objęte zmianą.](screenshots/06-Border-preview.png)
+
 4. **Enter** stosuje podgląd, **Esc** go odrzuca. **Ctrl + Z** cofa całe zatwierdzone przesunięcie. Narzędzie obsługuje wspólną krawędź dwóch prowincji, w tym lądu i morza. Nie przesuwa krawędzi stykającej się z niezdefiniowanym obszarem.
 
 ## Rysowanie i podział
