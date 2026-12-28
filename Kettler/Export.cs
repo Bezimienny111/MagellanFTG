@@ -68,11 +68,24 @@ namespace Kettler {
             if(Centers.Keys.Any(key=>!Provinces.ContainsKey(key)))throw new InvalidDataException(L.T("Usunięto definicję prowincji istniejącej na mapie.","A province on the map has lost its definition."));
             if(geometry)foreach(int id in OriginalPixels.Values.Distinct())
                 if(id>0&&id<FirstFree&&Array.IndexOf(Pixels,(ushort)id)<0)throw new InvalidDataException(L.T("Zniknął cały obszar ID ","All pixels removed for ID ")+id);
+            // Use the same definition list for the native tables and the text
+            // file. Opening id.tbl alone also lets an old export be repaired.
+            var database=Docs[Database];
+            int last=Provinces.Keys.Max();
+            if(reserved==null && (geometry||MapOnly) &&
+                (Centers.ContainsKey(last)||OriginalPixels.Keys.Any(k=>Pixels[k]==last))) {
+                CheckRoom(last);
+                var edits=new Edits();
+                edits.Add(database.Root,ReservedRecord(last+1,database.NL));
+                database=edits.Result()[Database];
+            }
             progress(L.T("Kopiowanie moda…","Copying mod…"));
             CopyTree(Folder,staging);
             foreach(string sub in new[]{"Logs","Screenshots",@"Scenarios\Save Games"})Directory.CreateDirectory(Path.Combine(staging,sub));
-            if(geometry||Shades.Count>0)WriteMap(staging,progress);
-            foreach(var doc in Docs.Values.Where(d=>d!=Originals[d.Name]||!File.Exists(Path.Combine(Folder,d.Name)))) {
+            if(geometry||Shades.Count>0||database!=Docs[Database])WriteMap(staging,progress,database);
+            var files=Docs.Values.Select(d=>d.Name==Database?database:d)
+                .Where(d=>d!=Originals[d.Name]||!File.Exists(Path.Combine(Folder,d.Name))).ToList();
+            foreach(var doc in files) {
                 string path=Path.Combine(staging,doc.Name);
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 File.WriteAllBytes(path,doc.Bytes());
@@ -89,7 +102,7 @@ namespace Kettler {
                 string rows=string.Join("",fresh.Select(n=>n+";"+n.Replace("PROV_","").Replace('_',' ')+";\r\n"));
                 File.WriteAllText(path,eof<0?csv+"\r\n"+rows:csv.Insert(eof,rows),enc);
             }
-            foreach(var doc in Changed) {
+            foreach(var doc in files) {
                 string path=Path.Combine(staging,doc.Name);
                 if(!File.ReadAllBytes(path).SequenceEqual(doc.Bytes()))throw new IOException(L.T("Błąd zapisu ","Write failed: ")+doc.Name);
             }
@@ -219,7 +232,7 @@ namespace Kettler {
                 map.IncognitaGrid[x/32,y/32]=item;
             }
         }
-        void WriteMap(string stage,Action<string> progress) {
+        void WriteMap(string stage,Action<string> progress,Document database) {
             progress(L.T("Odczyt warstw Magellana…","Reading Magellan layers…"));
             var archive=Path.Combine(stage,".kettler-"+Guid.NewGuid().ToString("N")+".eu2map");
             MapFile.Extract(Install,archive,new EU2.Edit.FileExtractOptions(3,false,false));
@@ -235,7 +248,7 @@ namespace Kettler {
             }
             var profile=map.Profile.Snapshot();
             ProvinceList list;
-            using(var input=new MemoryStream(Docs[Database].Bytes()))list=ProvinceList.FromFtg(input,profile);
+            using(var input=new MemoryStream(database.Bytes()))list=ProvinceList.FromFtg(input,profile);
             var ids=NativeIDs(profile);
             var boxes=ids.CalculateBoundBoxes();
             var changed=new HashSet<ushort>(OriginalPixels.Values);
@@ -256,8 +269,10 @@ namespace Kettler {
                     if(index>=0&&index<layer.BlockCount)layer[index]=layer.GetDecompressedBlock(index);
             }
             progress(L.T("Aktualizowanie granic i sąsiadów…","Updating borders and neighbours…"));
-            if(OriginalPixels.Count>0) {
+            if(OriginalPixels.Count>0||database!=Docs[Database]) {
                 map.Provinces=list; map.IDMap=ids;
+            }
+            if(OriginalPixels.Count>0) {
                 Contacts(map);
                 foreach(ushort id in changed.Where(v=>v>0&&v<10000))map.BoundBoxes[id]=boxes[id];
                 Grids(map);

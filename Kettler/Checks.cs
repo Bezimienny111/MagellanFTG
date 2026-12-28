@@ -7,8 +7,8 @@ using System.Drawing;
 using System.Reflection;
 [assembly:AssemblyTitle("Kettler")]
 [assembly:AssemblyProduct("Kettler")]
-[assembly:AssemblyVersion("1.2.0.0")]
-[assembly:AssemblyInformationalVersion("1.2 Preview")]
+[assembly:AssemblyVersion("1.2.1.0")]
+[assembly:AssemblyInformationalVersion("1.2.1 Preview")]
 
 namespace Kettler {
     static class Program {
@@ -37,12 +37,21 @@ namespace Kettler {
             var center=p.Center(sample);
             center.Offset(16,0);
             center=new Point(center.X/16*16,center.Y/16*16);
-            int id=p.Create(sample,"KettlerTest",center);
+            if(p.FirstFree==2020) {
+                var other=new Point(center.X+24,center.Y);
+                int first=p.Create(sample,"PROV_Bashan",other);
+                var patch=new Step{Ink=(ushort)first};
+                for(int y=-4;y<=4;y++)for(int x=-4;x<=4;x++)p.Paint(patch,(other.Y+y)*Project.W+other.X+x);
+                p.Finish(patch);
+                Assert(first==2020,"Bashan keeps ID 2020");
+            }
+            int id=p.Create(sample,"PROV_Saida",center);
+            int beforeStroke=p.OriginalPixels.Count;
             var stroke=new Step{Ink=(ushort)id};
             for(int y=-7;y<=7;y++)for(int x=-7;x<=7;x++)p.Paint(stroke,(center.Y+y)*Project.W+center.X+x);
             p.Finish(stroke);
             p.Travel(false);
-            Assert(p.OriginalPixels.Count==0,"brush undo");
+            Assert(p.OriginalPixels.Count==beforeStroke,"brush undo");
             p.Travel(true);
             var fields=p.ScenarioFields(id);
             fields["owner"]="BYZ"; fields["control"]="BYZ"; fields["population"]="1950";
@@ -68,6 +77,8 @@ namespace Kettler {
             }
             p.Export(path,Console.WriteLine);
             var copy=new Project(path,Scenario);
+            CheckReserved(copy,id);
+            if(p.FirstFree==2020)Assert(id==2021&&copy.Centers.ContainsKey(2020)&&copy.Provinces[2021].Read("name")=="PROV_Saida","Saida keeps ID 2021");
             Assert(copy.Pixels[center.Y*Project.W+center.X]==id&&copy.Pixels.SequenceEqual(p.Pixels),"new ID and marker migration");
             Assert((sample!=460||copy.ScenarioFields(460)["owner"]=="VEN")&&copy.ScenarioFields(id)["population"]=="1950","scenario reload");
             Assert(copy.Shade(center.Y*Project.W+center.X)==ink,"shading round trip");
@@ -90,8 +101,28 @@ namespace Kettler {
                 Assert(img.Memory[x%32,y%32].ID==id,"lightmap "+layer.Zoom);
             }
             Assert(map.AdjacencyTable[id].Length>0&&map.IDGrid.MapID(center.X,center.Y,(ushort)id)>0,"adjacency and ID grid");
+            Assert(map.Profile.ProvinceIDThreshold==id+2 && map.Profile.ProvinceCount>=id+2,"native profile includes the reserved ID");
+            Assert(copy.Create(id,"NextProvince",center)==id+1,"next province reuses the reserved slot");
+            copy.Travel(false);
+            CheckReserved(copy,id);
+        }
+        static void CheckReserved(Project copy,int id) {
+            var last=copy.Docs[Project.Database].Root.All("province").Last();
+            Assert(last.Number("id")==id+1 && last.Read("terrain")=="terra_incognita" &&
+                copy.FirstFree==id+1 && !copy.Provinces.ContainsKey(id+1) &&
+                !copy.Centers.ContainsKey(id+1) && copy.Centers.ContainsKey(id),"unpainted final record after playable ID "+id);
         }
         static void Check(string[] args) {
+            if(args[2]=="repair") {
+                var old=new Project(args[1],null);
+                int last=old.Provinces.Keys.Max();
+                Assert(old.Centers.ContainsKey(last),"legacy export ends in a painted province");
+                old.Export(args[3],Console.WriteLine);
+                var repaired=new Project(args[3],null);
+                CheckReserved(repaired,last);
+                Assert(old.Pixels.SequenceEqual(repaired.Pixels),"repair keeps all IDs and border markers");
+                return;
+            }
             if(args[2]=="map") {
                 var only=new Project(args[1],null);
                 Assert(only.MapOnly&&only.Provinces.Count>0&&only.Docs.Count==1,"independent map module");

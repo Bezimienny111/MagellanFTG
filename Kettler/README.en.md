@@ -1,4 +1,4 @@
-# Kettler 1.2 Preview
+# Kettler 1.2.1 Preview
 
 **[Try eight illustrated tutorials](Tutorials.en.md)** · [Change control and diplomacy](Tutorials.en.md#scenario-exercises) · [Draw a border and split a province](Tutorials.en.md#map-exercises)
 
@@ -84,6 +84,10 @@ Drag vertices to adjust a line or polygon. Shift + click inserts a point along t
 - **Sources** shows the relevant files and units. **Countries** edits national settings. **Structure** provides a tree of units, diplomacy, dates, wars and other blocks. Advanced source editing requires knowledge of FTG syntax. Keep includes and province IDs intact.
 
 ## Save and verify
+
+If the last province you added appears as **Terra Incognita** in the game, open **Map\id.tbl** from the older export in Kettler. Choose **Save copy** (Ctrl + S), give the mod a new name and start a fresh scenario using that copy. If you have a version from before you painted a workaround province, use it. Export preserves every painted province.
+
+When the highest ID has pixels, map export reserves the next ID in the database without painting it. The next split reuses that slot and moves the reservation forward. The highest ID for a new playable province is 9998. Scenario-only exports leave older maps unchanged.
 
 Ctrl + Enter applies fields. Changing tabs or selection also applies them. Ctrl + Z and Ctrl + Y undo and redo. **Changes** shows warnings, history and text differences. **Ctrl + S** creates a new mod directory and descriptor in Mods. Use a new folder name with ASCII letters, digits, hyphens or underscores. The original remains open. Reopen the exported copy to continue later. History lasts for the current session.
 

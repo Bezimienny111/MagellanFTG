@@ -1,4 +1,4 @@
-KETTLER 1.2 PREVIEW  /  FOR THE GLORY
+KETTLER 1.2.1 PREVIEW  /  FOR THE GLORY
 
 1. Extract the entire ZIP into a writable folder on 64-bit Windows.
    Keep Kettler.exe, the three DLLs and Kettler.lang together.

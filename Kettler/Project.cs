@@ -70,6 +70,16 @@ namespace Kettler {
         public Dictionary<int,Point> Centers=new Dictionary<int,Point>();
         readonly Dictionary<int,Rectangle> bounds=new Dictionary<int,Rectangle>();
         public int FirstFree;
+        // FTG can treat the highest defined ID as Terra Incognita. Keep our
+        // unpainted final record out of the editor and reuse its slot on Create.
+        Node reserved;
+        static string ReservedRecord(int id,string nl) {
+            return "province = { # Kettler: reserved final ID"+nl+"\tid = "+id+nl+"\tterrain = terra_incognita"+nl+"}";
+        }
+        static void CheckRoom(int id) {
+            if(id+1>=EU2.Map.MapProfile.FtgMaximumProvinceCount)
+                throw new InvalidDataException(L.T("Brak miejsca na końcowe ID techniczne. Ostatnie grywalne ID to 9998.","No room for the reserved final ID. The last playable ID is 9998."));
+        }
         public Project(string folder,string scenario) {
             Folder=Path.GetFullPath(folder).TrimEnd('\\');
             Install=EU2.Install.FromPath(Folder);
@@ -165,6 +175,9 @@ namespace Kettler {
             Warnings.Clear(); States.Clear(); Countries.Clear(); visiting.Clear();
             Provinces=Docs[Database].Root.All("province").ToDictionary(n=>n.Number("id"));
             if(Provinces.Keys.Min()<0||Provinces.Keys.Max()>=10000)throw new InvalidDataException(L.T("ID poza zakresem 0–9999","ID outside the range 0–9999"));
+            int last=Provinces.Keys.Max();
+            reserved=Provinces[last].Raw==ReservedRecord(last,Docs[Database].NL)?Provinces[last]:null;
+            if(reserved!=null)Provinces.Remove(last);
             if(MapOnly)return;
             foreach(var n in Walk(Scenario)) {
                 if(n.Key=="province")At(n.Number("id")).Overrides.Add(n);
@@ -293,7 +306,8 @@ namespace Kettler {
         }
         public int Create(int source,string name,Point center) {
             int id=Provinces.Keys.Max()+1;
-            if(id>=10000||string.IsNullOrWhiteSpace(name))throw new InvalidDataException(L.T("Wymagana nazwa i wolne ID poniżej 10000","A name and a free ID below 10000 are required"));
+            CheckRoom(id);
+            if(string.IsNullOrWhiteSpace(name))throw new InvalidDataException(L.T("Wymagana nazwa prowincji","A province name is required"));
             var n=Provinces[source];
             var body=new StringBuilder("province = { id = "+id+" name = "+Safe(name,true));
             foreach(string k in "continent region area type sea_adjacency terrain climate religion culture manpower income goods".Split(' '))
@@ -301,7 +315,9 @@ namespace Kettler {
             body.Append(" gfx = {");
             foreach(var key in new[]{"city","army","manufactory","center"})body.Append(" "+key+" = { x = "+center.X+" y = "+center.Y+" }");
             body.Append(" } }");
-            var changes=new Edits(); changes.Add(Docs[Database].Root,body.ToString());
+            var changes=new Edits();
+            if(reserved!=null && reserved.Number("id")==id)changes.Replace(reserved,body.ToString());
+            else changes.Add(Docs[Database].Root,body.ToString());
             Commit("Nowa prowincja • "+id,changes);
             return id;
         }

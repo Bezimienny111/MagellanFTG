@@ -84,7 +84,9 @@ namespace Kettler {
         public void ReplaceText(Document doc,string text) {
             var parsed=doc.With(text);
             if(parsed.Root.Items.Any(n=>n.Key==""))throw new InvalidDataException(L.T("Wpis poza blokiem dokumentu.","Entry outside a document block."));
-            if(doc.Name==Database && !parsed.Root.All("province").Select(n=>n.Number("id")).OrderBy(i=>i).SequenceEqual(Provinces.Keys.OrderBy(i=>i)))
+            if(doc.Name==Database && (!parsed.Root.All("province").Select(n=>n.Number("id")).OrderBy(i=>i)
+                    .SequenceEqual(doc.Root.All("province").Select(n=>n.Number("id")).OrderBy(i=>i)) ||
+                    (reserved!=null && !parsed.Root.All("province").Any(n=>n.Raw==reserved.Raw))))
                 throw new InvalidDataException(L.T("Użyj narzędzia + Prowincja do zmiany listy ID.","Use + Province to change the ID list."));
             if(!parsed.Root.All("include").Select(n=>n.Value).SequenceEqual(doc.Root.All("include").Select(n=>n.Value)))
                 throw new InvalidDataException(L.T("Nie zmieniaj listy include w otwartym projekcie.","Keep the include list unchanged in an open project."));

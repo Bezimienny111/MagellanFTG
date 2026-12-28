@@ -1,4 +1,4 @@
-# Kettler 1.2 Preview
+# Kettler 1.2.1 Preview
 
 **[Osiem ćwiczeń ze zrzutami ekranu](Tutorials.pl.md)** · [Kontrola i dyplomacja](Tutorials.pl.md#1-kontrola) · [Rysowanie i podział prowincji](Tutorials.pl.md#5-linia-i-pędzel)
 
@@ -85,6 +85,10 @@ Dla linii i wielokąta przeciągaj punkty, używaj Shift + klik do wstawienia pu
 **Stały ton** ustawia jasność 0–63 w oryginalnej grafice. Napisy i obrysy zapisane w cieniowaniu wymagają ręcznej korekty. **Rozmieść obiekty** pozwala ustawić miasto, armię, port, manufakturę i środek. Po podziale popraw też pozycje w starej prowincji. Dla wybrzeża sprawdź typ oraz ID morza. W scenariuszu przydziel nowej prowincji właściciela, kontrolę i dane miasta.
 
 ## Zapis i kontrola
+
+Jeśli ostatnia dodana prowincja wyświetla się w grze jako **Terra Incognita**, otwórz w Kettlerze plik **Map\id.tbl** ze starszego eksportu. Wybierz **Zapisz kopię** (Ctrl + S) i podaj nową nazwę moda. Uruchom nowy scenariusz z tej kopii. Jeśli masz wersję sprzed namalowania dodatkowej prowincji testowej, użyj jej. Eksport zachowuje wszystkie namalowane prowincje.
+
+Gdy najwyższe ID ma piksele na mapie, eksport mapy rezerwuje kolejne ID w bazie bez przypisywania mu pikseli. Przy następnym podziale Kettler wykorzysta ten numer i przesunie rezerwę o jedno miejsce. Najwyższe ID nowej grywalnej prowincji to 9998. Eksport samego scenariusza nie naprawia starszej mapy.
 
 - Ctrl + Enter zatwierdza formularz. Zmiana wyboru również zatwierdza wpisy. Ctrl + Z cofa, Ctrl + Y ponawia. Każdy ruch pędzla to jeden krok.
 - „Zmiany” pokazują historię, ostrzeżenia i różnice w dokumentach. Ctrl + S tworzy nowy folder i deskryptor mod_Nazwa.txt. Wskaż nową nazwę w katalogu Mods, używając liter ASCII, cyfr, łącznika lub podkreślenia.

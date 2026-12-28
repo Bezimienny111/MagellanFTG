@@ -26,7 +26,7 @@ if ($Test) {
     Write-Host "Results in $output"
 }
 if ($Package) {
-    $release = '..\artifacts\Kettler-1.2-preview-windows-x64'
+    $release = '..\artifacts\Kettler-1.2.1-preview-windows-x64'
     New-Item -ItemType Directory -Force $release | Out-Null
     $files = @('Kettler.exe') + $libraries
     foreach ($file in $files) { Copy-Item "bin\$file" -Destination $release -Force }
