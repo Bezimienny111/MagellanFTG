@@ -1,4 +1,8 @@
-KETTLER 1.2.1 PREVIEW  /  FOR THE GLORY
+KETTLER 1.3 PREVIEW  /  FOR THE GLORY
+
+English  | Replace a province name on the map    Lettering.en.md
+Polski   | Jak zmienić nazwę prowincji na mapie  Lettering.pl.md
+Keep the screenshots folder next to the guides.
 
 1. Extract the entire ZIP into a writable folder on 64-bit Windows.
    Keep Kettler.exe, the three DLLs and Kettler.lang together.
@@ -12,9 +16,13 @@ KETTLER 1.2.1 PREVIEW  /  FOR THE GLORY
    Map       | Double-click a province. Choose Edit shape and borders.
              | Drag a shared border. Enter accepts the preview.
              | Esc cancels it. Ctrl+Z undoes an applied edit.
+   Lettering | Double-click a province and choose Map lettering.
+             | Brush over existing lettering and turn off the brush.
+             | Enter a new name, choose Auto fit and click Apply.
 4. Open Changes and check the warnings. Press Ctrl+S to save a copy.
    In the game's Mods folder, enter a new name such as TestMap_01.
    Kettler creates a folder and a matching mod_TestMap_01.txt file.
+   Keep TestMap_01.kettler beside the folder to edit new labels later.
 5. Reopen the copy to verify it. Select the new mod in the FTG launcher
    and test the scenario before using it for a campaign.
 

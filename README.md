@@ -2,16 +2,20 @@
 
 A For the Glory adaptation of [Inferis/Magellan](https://github.com/Inferis/Magellan), with restored build dependencies and native FTG province data support.
 
-## Kettler 1.2.1 Preview · Windows x64
+## Kettler 1.3 Preview · Windows x64
 
-[Eight illustrated tutorials](Kettler/Tutorials.en.md) · [Osiem ćwiczeń po polsku](Kettler/Tutorials.pl.md)
+[**Download Kettler 1.3 Preview for Windows x64**](https://github.com/Bezimienny111/MagellanFTG/releases/download/kettler-v1.3.0-preview.1/Kettler-1.3-preview-windows-x64.zip)
 
-[Download the portable editor](https://github.com/Bezimienny111/MagellanFTG/releases/download/kettler-v1.2.1-preview.1/Kettler-1.2.1-preview-windows-x64.zip) · [English guide](Kettler/README.en.md) · [Polski](Kettler/README.md)
+| English | Polski |
+| --- | --- |
+| [Replace a province name on the map](Kettler/Lettering.en.md) | [Jak zmienić nazwę prowincji na mapie](Kettler/Lettering.pl.md) |
+| [User guide](Kettler/README.en.md) | [Instrukcja obsługi](Kettler/README.md) |
+| [Eight illustrated exercises](Kettler/Tutorials.en.md) | [Osiem ćwiczeń ze zrzutami ekranu](Kettler/Tutorials.pl.md) |
 
 Extract the entire ZIP into a writable folder and run **Kettler.exe**. You need .NET Framework 4.8 and your own For the Glory mod. The portable build starts in English. Use **PL** to switch to Polish.
 
 * **Scenario** — open a scenario under `Scenarios` to edit ownership, cities, countries and scenario data.
-* **Map** — double-click a province to edit its borders, terrain, shading or object positions. Open `Map\id.tbl` for map editing only.
+* **Map** — double-click a province to edit its borders, terrain, lettering, shading or object positions. Open `Map\id.tbl` for map editing only.
 * **Save copy** — press **Ctrl+S** and give your new mod a unique folder name. Reopen that copy and test it in FTG.
 
 To build the editor from the repository root in Windows PowerShell, run `.\Kettler\build.ps1 -Rebuild -Package`. The ZIP is written to `artifacts`. Integration tests require local Gloriana_WatK4 and Gloriana_1337 fixtures. Run `.\Kettler\build.ps1 -Test -Mods 'C:\path\to\For The Glory\Mods'` to use them.

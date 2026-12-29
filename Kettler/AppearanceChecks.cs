@@ -21,11 +21,11 @@ namespace Kettler {
             var hit=new Point(k%W,k/W);Go(hit);Zoom=4;
             int count=Data.Undo.Count;
             byte old=Data.Shade(k);
-            ShadeMode=old>50?1:0;
+            ShadeMode=old>50?0:1;
             DragTest(hit,hit);
             if(Data.Undo.Count!=count+1||Data.Undo.Peek().OldPixels.Keys.Any(i=>Data.Pixels[i]!=Selected))throw new Exception("Brush crossed border");
             byte value=Data.Shade(k);
-            if(value!=old+(ShadeMode==1?-ShadeStrength:ShadeStrength))throw new Exception("Unexpected brightness");
+            if(value!=old+(ShadeMode==0?-ShadeStrength:ShadeStrength))throw new Exception("Unexpected brightness");
             Data.Travel(false);
             if(Data.Shade(k)!=old)throw new Exception("Undo relative shading");
             Data.Travel(true);

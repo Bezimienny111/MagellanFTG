@@ -1,4 +1,6 @@
-# Kettler 1.2.1 Preview
+# Kettler 1.3 Preview
+
+**Jak zmienić napis na mapie** · [English](Lettering.en.md) · [Polski poradnik](Lettering.pl.md)
 
 **[Osiem ćwiczeń ze zrzutami ekranu](Tutorials.pl.md)** · [Kontrola i dyplomacja](Tutorials.pl.md#1-kontrola) · [Rysowanie i podział prowincji](Tutorials.pl.md#5-linia-i-pędzel)
 
@@ -21,15 +23,29 @@ Zrzuty pokazują angielską wersję Kettlera ze scenariuszem 1337. Wybierz **PL*
 
 Kliknij dwukrotnie prowincję w trybie wyboru lub użyj **Edytuj wygląd prowincji** pod jej nazwą. W module **Mapa** od razu zobaczysz te działania.
 
-![Kraków na mapie i pięć narzędzi do edycji wyglądu prowincji w prawym panelu.](screenshots/03-Province-appearance.png)
+![Narzędzia wyglądu prowincji z opcją Napis na mapie.](screenshots/Appearance-PL.png)
 
 - **Zmień kształt i granice** przybliża prowincję i oznacza uchwyty białymi punktami. Przeciągnij krawędź i zatwierdź podgląd.
 - **Zmień rodzaj terenu** pokazuje typy gruntu dla lądu. Kliknięcie stosuje wybór i wpływa na warunki rozgrywki. Kolory służą do podglądu terenu.
+- [**Napis na mapie**](#napis-na-mapie) pozwala odtworzyć tło po starym napisie i ułożyć nową nazwę na łuku.
 - **Maluj cieniowanie** pozwala rozjaśniać lub przyciemniać oryginalną grafikę. Każde pociągnięcie zmienia jasność o wybraną siłę. Domyślnie pędzel działa wyłącznie w wybranej prowincji.
 - **Rozmieść obiekty** pozwala wskazać ich pozycje kliknięciem.
 - **Pozostałe dane prowincji** zawierają parametry geograficzne i gospodarcze.
 
 Przycisk **‹ Wygląd prowincji** wraca do listy działań. **Esc** najpierw anuluje aktywny podgląd, potem cofa do menu. Pola formularza są stosowane przy zmianie zakładki. **Ctrl + Z** cofa zmianę. **Zapisz kopię** tworzy nowy mod. Edycja mapy wpływa na wszystkie scenariusze w tej kopii.
+
+### Napis na mapie
+
+Dwukrotnie kliknij prowincję i wybierz **Napis na mapie**. Kettler podpowie jej nazwę. Wpisany tekst zmienia wyłącznie grafikę mapy. Nazwę używaną w oknach gry zmieniaj osobno w lokalizacji.
+
+1. Jeśli na mapie są już litery, włącz **Pędzel do starego napisu**. Pokryj litery wraz z wygładzonymi krawędziami. Po zwolnieniu przycisku Kettler oszacuje tło na podstawie sąsiednich pikseli tej prowincji. Przy granicach pozostawia pas ochronny. Sprawdź efekt na każdej warstwie. **Cofnij ruch** usuwa ostatnie pociągnięcie, a **Wyczyść maskę** cofa wszystkie pociągnięcia w oknie.
+2. Wyłącz pędzel. Wpisz nową nazwę i wybierz **Dopasuj**. Skrajne punkty wyznaczają kierunek i długość linii, złoty uchwyt wygina łuk. Przeciągnij tło lewym przyciskiem, aby przenieść napis. Prawy przesuwa mapę, kółko zmienia powiększenie.
+3. Ustaw krój, wysokość wersalików, odstępy i ton tuszu. Prostokąty wokół obiektów są orientacyjne. Sprawdź widok bez uchwytów i poszczególne warstwy w skali **1:1**. Jeśli litery wychodzą poza prowincję, przesuń je lub zmniejsz.
+4. **Zastosuj** zapisuje naprawę i napis jako jedną zmianę. **Zastosuj tylko tło** pomija nowy tekst. Po zamknięciu okna użyj **Ctrl + Z**, aby cofnąć całą operację. **Ctrl + S** eksportuje kopię moda.
+
+![Przykładowy napis BASHAN na miejscu oryginalnego SURIYE.](screenshots/Lettering-PL.png)
+
+Każda prowincja może mieć jeden edytowalny napis. Obok wyeksportowanego folderu, np. `MojMod`, zachowaj plik `MojMod.kettler`. Zawiera ustawienia, maski i tło spod liter dla wszystkich skal. Po otwarciu kopii można przesunąć napis lub wybrać **Usuń napis Kettlera**. Odtworzone tło pozostaje. Gra korzysta z samych tabel mapy. Po utracie pliku lub zmianie tabel poza edytorem napis pozostanie widoczny, ale może wymagać ręcznego zamalowania. Po zmianie granic dopasuj napisy przed eksportem.
 
 ### Zmiana terenu
 

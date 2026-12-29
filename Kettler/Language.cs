@@ -116,6 +116,7 @@ namespace Kettler {
             {"Miasto poza granicami kraju: ","City outside country borders: "},
             {"Granice • ID ","Borders • ID "},
             {"Cieniowanie • ","Shading • "},
+            {"Napis • ","Map lettering • "},
             {"Mapa • ","Map • "},
             {"Nowa prowincja • ","New province • "},
             {"Scenariusz • ","Scenario • "},

@@ -1,6 +1,8 @@
-# Kettler 1.2.1 · Osiem ćwiczeń z edytorem
+# Kettler 1.3 · Osiem ćwiczeń z edytorem
 
-[English](Tutorials.en.md) · [Instrukcja obsługi](README.md) · [Pobierz Kettlera](https://github.com/Bezimienny111/MagellanFTG/releases/tag/kettler-v1.2.1-preview.1)
+**Nowość w 1.3** · [English](Lettering.en.md) · [Jak zmienić nazwę prowincji na mapie](Lettering.pl.md)
+
+[English](Tutorials.en.md) · [Instrukcja obsługi](README.md) · [Wydania Kettlera](https://github.com/Bezimienny111/MagellanFTG/releases)
 
 Przykłady wykonaliśmy w **Gloriana_WatK4 → 1337 – Alternate Destinies**. Zmiany są fikcyjne. Otwórz scenariusz **.eeg** lub **.eug**, aby mieć dostęp do obu modułów. W innym modzie dobierz własne ID, tagi i współrzędne. Zrzuty przedstawiają angielski interfejs. Przycisk **PL** w prawym górnym rogu włącza polskie napisy.
 

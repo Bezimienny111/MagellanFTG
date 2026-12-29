@@ -24,13 +24,19 @@ if ($Test) {
         if ($LASTEXITCODE) { throw "Kettler check failed ($case)" }
     }
     Write-Host "Results in $output"
+    foreach ($mod in 'Gloriana_WatK4','Gloriana_1337') {
+        & .\bin\Checks.exe --check (Join-Path $mods $mod) lettering (Join-Path $output ('Letters_'+$mod))
+        if ($LASTEXITCODE) { throw "Lettering test failed ($mod)" }
+    }
+    & .\bin\Checks.exe --check (Join-Path $mods 'Gloriana_WatK4') label-ui $output
+    if ($LASTEXITCODE) { throw "Lettering UI test failed" }
 }
 if ($Package) {
-    $release = '..\artifacts\Kettler-1.2.1-preview-windows-x64'
+    $release = '..\artifacts\Kettler-1.3-preview-windows-x64'
     New-Item -ItemType Directory -Force $release | Out-Null
     $files = @('Kettler.exe') + $libraries
     foreach ($file in $files) { Copy-Item "bin\$file" -Destination $release -Force }
-    $guides = 'README.md','README.en.md','Tutorials.en.md','Tutorials.pl.md','START-HERE.txt'
+    $guides = 'Lettering.en.md','Lettering.pl.md','README.en.md','README.md','Tutorials.en.md','Tutorials.pl.md','START-HERE.txt'
     Copy-Item -LiteralPath $guides -Destination $release -Force
     [IO.File]::WriteAllText((Join-Path (Resolve-Path $release).Path 'Kettler.lang'), 'en')
     $files += $guides

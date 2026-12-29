@@ -55,6 +55,10 @@ namespace Kettler {
                 target.StartsWith(Folder+"\\",StringComparison.OrdinalIgnoreCase))
                 throw new IOException(L.T("Użyj nowego folderu poza źródłem. Nazwa może zawierać litery ASCII, cyfry, - oraz _.","Choose a new folder outside the source. Use ASCII letters, digits, hyphens and underscores."));
             string descriptor=Path.Combine(parent,"mod_"+name+".txt");
+            if(Lettering.Count>0&&File.Exists(target+".kettler"))throw new IOException(target+".kettler");
+            foreach(var pair in Lettering)
+                if(pair.Value.Mask.Keys.Any(k=>Pixels[k]!=pair.Key))
+                    throw new InvalidDataException(L.T("Po zmianie granic popraw napis dla ID ","After changing borders, adjust the label for ID ")+pair.Key);
             if(File.Exists(descriptor))throw new IOException(L.T("Istnieje już ","Already exists: ")+descriptor);
             string staging=Path.Combine(parent,".kettler-"+Guid.NewGuid().ToString("N"));
             foreach(var pair in tableTimes)if(File.GetLastWriteTimeUtc(pair.Key)!=pair.Value)
@@ -82,7 +86,8 @@ namespace Kettler {
             progress(L.T("Kopiowanie moda…","Copying mod…"));
             CopyTree(Folder,staging);
             foreach(string sub in new[]{"Logs","Screenshots",@"Scenarios\Save Games"})Directory.CreateDirectory(Path.Combine(staging,sub));
-            if(geometry||Shades.Count>0||database!=Docs[Database])WriteMap(staging,progress,database);
+            if(geometry||Shades.Count>0||LetteringChanged||database!=Docs[Database])WriteMap(staging,progress,database);
+            if(Lettering.Count>0)SaveLettering(staging);
             var files=Docs.Values.Select(d=>d.Name==Database?database:d)
                 .Where(d=>d!=Originals[d.Name]||!File.Exists(Path.Combine(Folder,d.Name))).ToList();
             foreach(var doc in files) {
@@ -121,8 +126,14 @@ namespace Kettler {
             string tempDescriptor=staging+".tmp";
             File.WriteAllText(tempDescriptor,meta,encoding);
             Directory.Move(staging,target);
-            try { File.Move(tempDescriptor,descriptor); }
-            catch { Directory.Move(target,staging); throw; }
+            bool moved=false;
+            try {
+                if(Lettering.Count>0){File.Move(staging+".kettler",target+".kettler");moved=true;}
+                File.Move(tempDescriptor,descriptor);
+            } catch {
+                if(moved)File.Move(target+".kettler",staging+".kettler");
+                Directory.Move(target,staging);throw;
+            }
         }
 
         // Recreate scanlines from the edited raster. The two marker values move
@@ -232,6 +243,17 @@ namespace Kettler {
                 map.IncognitaGrid[x/32,y/32]=item;
             }
         }
+        // The normal terrain encoder tolerates small differences that can
+        // erase thin serifs. Store exact samples on lettering blocks.
+        static EU2.Map.Codec.Node ExactNode(Pixel[,] pixels,int x,int y,int level) {
+            if(level==0)return new EU2.Map.Codec.Node(pixels[x,y],0);
+            int half=1<<(level-1);
+            return new EU2.Map.Codec.Node(false,level){
+                TopLeftChild=ExactNode(pixels,x,y,level-1),
+                TopRightChild=ExactNode(pixels,x+half,y,level-1),
+                BottomLeftChild=ExactNode(pixels,x,y+half,level-1),
+                BottomRightChild=ExactNode(pixels,x+half,y+half,level-1)};
+        }
         void WriteMap(string stage,Action<string> progress,Document database) {
             progress(L.T("Odczyt warstw Magellana…","Reading Magellan layers…"));
             var archive=Path.Combine(stage,".kettler-"+Guid.NewGuid().ToString("N")+".eu2map");
@@ -294,14 +316,21 @@ namespace Kettler {
                     }
                 }
                 var shading=new Dictionary<int,Dictionary<int,byte>>();
-                foreach(var pair in Shades) {
-                    int x=(pair.Key%W)/scale,y=(pair.Key/W)/scale;
+                var tones=Tones(layer.Zoom,Lettering.Values,null,null);
+                foreach(var pair in tones) {
+                    int x=pair.Key%W,y=pair.Key/W;
                     int index=y/32*layer.SizeBlocks.Width+x/32;
-                    if(!tiles.ContainsKey(index))tiles[index]=new HashSet<int>();
+                    // A change on an edge affects interpolated shadows to its left and above.
+                    for(int dx=0;dx<=(x%32==0?1:0);dx++)for(int dy=0;dy<=(y%32==0&&y>0?1:0);dy++) {
+                        int w=layer.SizeBlocks.Width;
+                        int adjacent=(y/32-dy)*w+(x/32-dx+w)%w;
+                        if(!tiles.ContainsKey(adjacent))tiles[adjacent]=new HashSet<int>();
+                    }
                     if(!shading.ContainsKey(index))shading[index]=new Dictionary<int,byte>();
                     shading[index][y%32*32+x%32]=pair.Value;
                 }
-                foreach(var tile in tiles) {
+                var exact=new Dictionary<int,MapBlock>();
+                foreach(var tile in tiles.OrderBy(t=>t.Key)) {
                     int left=tile.Key%layer.SizeBlocks.Width*32,top=tile.Key/layer.SizeBlocks.Width*32;
                     var image=layer.DecodeImage(new Rectangle(left,top,32,32));
                     foreach(int pos in tile.Value) {
@@ -315,13 +344,24 @@ namespace Kettler {
                     }
                     if(shading.ContainsKey(tile.Key))foreach(var pair in shading[tile.Key])
                         image.Memory[pair.Key%32,pair.Key/32].Color=pair.Value;
-                    layer.EncodeImage(image);
+                    if(tones.Count>0&&(shading.ContainsKey(tile.Key)||tile.Value.Count==0))
+                        exact[tile.Key]=new MapBlock(ExactNode(image.Memory,0,0,5));
+                    else layer.EncodeImage(image);
                 }
+                foreach(var block in exact)layer[block.Key]=block.Value;
             }
-            map.Inject(EU2.Install.FromPath(stage));
-            foreach(var layer in layers.Skip(3)) {
+            bool native=OriginalPixels.Count>0||database!=Docs[Database];
+            if(native)map.Inject(EU2.Install.FromPath(stage));
+            foreach(var layer in layers.Skip(native?3:0)) {
                 string path=Path.Combine(stage,"Map","lightmap"+(layer.Zoom+1)+".tbl");
                 using(var stream=File.Create(path))layer.WriteTo(stream);
+            }
+            // Block offsets occupy three bytes. Reject an oversized data
+            // section before publishing a copy with wrapped offsets.
+            foreach(var layer in layers) {
+                var file=new FileInfo(Path.Combine(stage,"Map","lightmap"+(layer.Zoom+1)+".tbl"));
+                if(file.Length-3L*layer.BlockCount-4>0xffffff)
+                    throw new InvalidDataException(file.Name+L.T(" przekracza zakres 24-bitowych przesunięć FTG. Zmniejsz obszar zmian."," exceeds FTG's 24-bit offset range. Reduce the edited area."));
             }
             var check=new IDMap(Path.Combine(stage,@"Map\id.tbl"));
             foreach(var key in OriginalPixels.Keys)

@@ -7,8 +7,8 @@ using System.Drawing;
 using System.Reflection;
 [assembly:AssemblyTitle("Kettler")]
 [assembly:AssemblyProduct("Kettler")]
-[assembly:AssemblyVersion("1.2.1.0")]
-[assembly:AssemblyInformationalVersion("1.2.1 Preview")]
+[assembly:AssemblyVersion("1.3.0.0")]
+[assembly:AssemblyInformationalVersion("1.3 Preview")]
 
 namespace Kettler {
     static class Program {
@@ -113,6 +113,15 @@ namespace Kettler {
                 !copy.Centers.ContainsKey(id+1) && copy.Centers.ContainsKey(id),"unpainted final record after playable ID "+id);
         }
         static void Check(string[] args) {
+            if(args[2]=="label-ui") {
+                var test=new Project(args[1],null);
+                foreach(bool en in new[]{false,true}){
+                    L.English=en;
+                    Editor.CheckLabelDialog(test,Path.Combine(args[3],en?"letter-en.png":"letter-pl.png"));
+                }
+                Assert(true,"lettering dialog PL / EN, drag, repair, native levels");
+                return;
+            }
             if(args[2]=="repair") {
                 var old=new Project(args[1],null);
                 int last=old.Provinces.Keys.Max();
@@ -121,6 +130,10 @@ namespace Kettler {
                 var repaired=new Project(args[3],null);
                 CheckReserved(repaired,last);
                 Assert(old.Pixels.SequenceEqual(repaired.Pixels),"repair keeps all IDs and border markers");
+                return;
+            }
+            if(args[2]=="lettering") {
+                LetteringChecks.Run(args[1],args[3]);
                 return;
             }
             if(args[2]=="map") {

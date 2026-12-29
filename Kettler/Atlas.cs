@@ -121,7 +121,7 @@ namespace Kettler {
                     int k=yy*W+xx,id=pixels[k],rgb=colors[id];
                     if(detail) {
                         if(Layer==7 && Zoom>=.65) {
-                            int intensity=Data.Shade(k)*4;
+                            int intensity=255-Data.Shade(k)*4;
                             rgb=(intensity<<16)|(intensity<<8)|intensity;
                             if(Tool==7&&ClipShade&&id!=Selected)rgb=0x12212B+((rgb&0xFCFCFC)>>2);
                         } else if(Selected==id&&id!=0&&Tool!=BorderTool&&!TerrainPreview)rgb=0xFFCE69;
@@ -241,8 +241,8 @@ namespace Kettler {
             if(Tool==7&&ClipShade&&id!=Selected) {
                 Status(L.T("Maluj wewnątrz żółtego obrysu. Ctrl + klik zmienia prowincję.","Paint inside the gold outline. Ctrl + click selects a province."));return;
             }
-            line=new Step{Ink=(ushort)(Tool==7?ShadeValue:Selected),Shading=Tool==7,
-                ShadeDelta=Tool==7&&ShadeMode!=2?(ShadeMode==0?ShadeStrength:-ShadeStrength):0};
+            line=new Step{Ink=(ushort)(Tool==7?63-ShadeValue:Selected),Shading=Tool==7,
+                ShadeDelta=Tool==7&&ShadeMode!=2?(ShadeMode==0?-ShadeStrength:ShadeStrength):0};
             source=id;Capture=true;previous=p;
             Stamp(p); Invalidate();
         }

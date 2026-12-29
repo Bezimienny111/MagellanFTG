@@ -25,6 +25,8 @@ namespace Kettler {
         public Dictionary<int,ushort> NewPixels;
         public bool Shading;
         public int ShadeDelta;
+        public int LabelID;
+        public MapLabel PreviousLabel,NextLabel;
     }
 
     sealed partial class Project {
@@ -37,23 +39,33 @@ namespace Kettler {
         public readonly ushort[] Pixels;
         public readonly Dictionary<int,ushort> OriginalPixels=new Dictionary<int,ushort>();
         public readonly Dictionary<int,byte> Shades=new Dictionary<int,byte>();
-        Lightmap relief;
+        readonly Lightmap[] relief=new Lightmap[5];
         readonly Dictionary<int,byte[]> tiles=new Dictionary<int,byte[]>();
         public byte Shade(int k) {
+            byte ink;
+            return visibleInk.TryGetValue(k,out ink)?ink:Ground(k);
+        }
+        public byte Ground(int k) {
             byte value;
             if(Shades.TryGetValue(k,out value))return value;
-            if(relief==null) {
+            return Background(0,k);
+        }
+        public byte Background(int zoom,int k) {
+            byte value;
+            if(originalGround[zoom].TryGetValue(k,out value))return value;
+            if(relief[zoom]==null) {
                 var profile=EU2.Edit.FtgSupport.CreateProfile(Install);
                 var list=EU2.Edit.FtgSupport.ReadProvinces(Install,profile);
                 var links=new AdjacencyTable(Install.GetInputMapFile("adjacent.tbl"),profile){Provinces=list};
-                relief=Lightmap.FromFile(0,list,links,null,Install.GetInputMapFile("lightmap1.tbl"));
-                relief.Profile=profile; relief.VolatileDecompression=true;
+                var layer=Lightmap.FromFile(zoom,list,links,null,Install.GetInputMapFile("lightmap"+(zoom+1)+".tbl"));
+                layer.Profile=profile; layer.VolatileDecompression=true;
+                relief[zoom]=layer;
             }
-            int x=k%W,y=k/W,index=y/32*(W/32)+x/32;
+            int x=k%W,y=k/W,index=zoom*200000+y/32*(W/32)+x/32;
             byte[] tile;
             if(!tiles.TryGetValue(index,out tile)) {
                 if(tiles.Count>=18000)tiles.Clear();
-                var image=relief.DecodeImage(new Rectangle(x/32*32,y/32*32,32,32));
+                var image=relief[zoom].DecodeImage(new Rectangle(x/32*32,y/32*32,32,32));
                 tile=tiles[index]=new byte[1024];
                 for(int i=0;i<1024;i++)tile[i]=image.Memory[i%32,i/32].Color;
             }
@@ -117,6 +129,7 @@ namespace Kettler {
                 var b=pair.Value;
                 Centers[pair.Key]=new Point(b.Left+b.Width/2,b.Top+b.Height/2);
             }
+            ReadLettering();
         }
         string Relative(string s) {
             s=s.Replace('/','\\');
@@ -228,7 +241,7 @@ namespace Kettler {
             if(stroke.Shading) {
                 // A slow stroke must not brighten a pixel repeatedly.
                 if(stroke.OldPixels.ContainsKey(key))return;
-                byte previous=Shade(key);
+                byte previous=Ground(key);
                 byte tone=stroke.ShadeDelta==0?(byte)stroke.Ink:(byte)Math.Max(0,Math.Min(63,previous+stroke.ShadeDelta));
                 if(previous==tone)return;
                 stroke.OldPixels[key]=Shades.ContainsKey(key)?Shades[key]:(ushort)255;
@@ -256,6 +269,7 @@ namespace Kettler {
         }
         public void Finish(Step stroke) {
             if(stroke.OldPixels.Count==0)return;
+            if(stroke.Shading)RefreshInk();
             stroke.Title="Granice • ID "+stroke.Ink+" • "+stroke.OldPixels.Count+" px";
             if(stroke.Shading)stroke.Title="Cieniowanie • "+(stroke.ShadeDelta==0?stroke.Ink.ToString():stroke.ShadeDelta.ToString("+0;-0"))+" • "+stroke.OldPixels.Count+" px";
             Undo.Push(stroke); Redo.Clear();
@@ -271,6 +285,12 @@ namespace Kettler {
                 else if(value==255)Shades.Remove(pair.Key);
                 else Shades[pair.Key]=(byte)value;
             }
+            if(step.LabelID>0) {
+                var label=forward?step.NextLabel:step.PreviousLabel;
+                if(label==null)Lettering.Remove(step.LabelID);
+                else Lettering[step.LabelID]=label;
+            }
+            if(step.Shading)RefreshInk();
         }
         public void Travel(bool forward) {
             var source=forward?Redo:Undo;

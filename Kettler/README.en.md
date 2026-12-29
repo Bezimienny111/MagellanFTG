@@ -1,4 +1,6 @@
-# Kettler 1.2.1 Preview
+# Kettler 1.3 Preview
+
+**Replace a province name on the map** · [English tutorial](Lettering.en.md) · [Polski](Lettering.pl.md)
 
 **[Try eight illustrated tutorials](Tutorials.en.md)** · [Change control and diplomacy](Tutorials.en.md#scenario-exercises) · [Draw a border and split a province](Tutorials.en.md#map-exercises)
 
@@ -28,15 +30,29 @@ Open a mod's .eeg or .eug file under Scenarios. You can also open Map\id.tbl for
 
 Double-click a province in selection mode or choose **Edit province appearance** below its name. The **Map** module opens the same menu.
 
-![Krakow selected on the map with the five province appearance tools in the right panel.](screenshots/03-Province-appearance.png)
+![Province appearance tools including Map lettering.](screenshots/Appearance-EN.png)
 
 - [**Edit shape and borders**](#move-a-border) zooms to the province and shows handles along its edges.
 - [**Change terrain**](#change-terrain) sets the land type used in gameplay.
+- [**Map lettering**](#map-lettering) repairs the background under old lettering and places a new name along a curve.
 - [**Paint shading**](#paint-shading) adjusts the brightness of the map artwork.
 - **Place objects** lets you set their locations on the map.
 - **Other province details** opens geographical and economic fields.
 
 Use **‹ Appearance** to return to the menu. Esc cancels an active preview first, then returns to the menu. Ctrl + Z undoes a change. Save copy creates a new mod. Map changes affect every scenario in that copy.
+
+### Map lettering
+
+Double-click a province and choose **Map lettering**. Kettler suggests the localised name. This editor changes the artwork only. Edit localisation separately for in-game menus.
+
+1. For existing artwork, enable **Brush for original lettering**. Cover the letters and their antialiased edges. Release to estimate the background from nearby pixels within this province. A narrow strip near the border is protected. Inspect each level. **Undo stroke** removes the last stroke and **Clear mask** undoes all strokes in this dialog.
+2. Turn off the brush. Enter the new name and choose **Auto fit**. Drag the endpoints to rotate or extend the line. Drag the gold handle to bend it. Drag the background to move the text. Right-drag to pan and use the wheel to zoom.
+3. Adjust the font, cap height, spacing and ink tone. Object boxes are approximate. Hide the handles and check **Actual size** on each lightmap. Reposition or shrink lettering that crosses a border.
+4. **Apply** commits the repair and lettering together. **Apply repair only** skips the new text. Use **Ctrl + Z** in the main window to undo the operation. **Ctrl + S** exports a new mod copy.
+
+![Example of BASHAN placed after removing the original SURIYE lettering.](screenshots/Lettering-EN.png)
+
+Each province supports one editable label. Keep the companion file, for example `MyMod.kettler`, alongside the exported folder `MyMod`. It stores settings, masks and the background underneath the lettering at every scale. Reopen that copy to move the label or use **Delete Kettler label**. The repaired background stays in place. FTG reads the native map tables directly. If you lose the companion file or edit the tables externally, the lettering remains visible but may need manual removal. After changing borders, adjust any affected labels before export.
 
 ### Change terrain
 
@@ -102,7 +118,7 @@ The tested mods are Gloriana_WatK4 and Gloriana_1337. Kettler expects a native F
 | The program cannot find a DLL | Extract all files from the release ZIP into one folder. Run the EXE from that folder. |
 | Scenario controls are disabled | Open an .eeg or .eug scenario instead of id.tbl. |
 | Drawing shortcuts type in a field | Apply your changes, then click the map to return keyboard focus to it. |
-| An old label or border is still visible | Use **Paint shading** to retouch the artwork. Check the result at different zoom levels. |
+| An old label or border is still visible | Use **Map lettering** to brush out old letters. Use **Paint shading** to retouch outlines. Check the result at different zoom levels. |
 | The export reports more than 255 local IDs | Undo the last border move or split, make a smaller change and retry with a fresh folder name. A nearby region can already be full. |
 | The original appears unchanged after export | Select **Open** and browse to the newly created mod. Check its descriptor alongside the folder. |
 

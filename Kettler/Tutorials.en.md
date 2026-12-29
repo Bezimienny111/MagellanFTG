@@ -1,6 +1,8 @@
-# Kettler 1.2.1 · Eight hands-on tutorials
+# Kettler 1.3 · Eight hands-on tutorials
 
-[Polski](Tutorials.pl.md) · [User guide](README.en.md) · [Download Kettler](https://github.com/Bezimienny111/MagellanFTG/releases/tag/kettler-v1.2.1-preview.1)
+**New in 1.3** · [Replace a province name on the map](Lettering.en.md) · [Polski](Lettering.pl.md)
+
+[Polski](Tutorials.pl.md) · [User guide](README.en.md) · [Kettler releases](https://github.com/Bezimienny111/MagellanFTG/releases)
 
 These exercises use **Gloriana_WatK4 → 1337 – Alternate Destinies** as a practice map. The changes are fictional. Open an **.eeg** or **.eug** scenario to enable both editors. With another mod, substitute its province IDs, country tags and coordinates. To follow the screenshots, use **EN** in the top right if the interface is in Polish.
 

@@ -54,6 +54,10 @@ namespace Kettler {
                     g.DrawArc(pen,7,3,20,20,145,250);
                     g.DrawLines(pen,new[]{new Point(9,19),new Point(17,30),new Point(25,19)});
                     g.DrawEllipse(pen,13,9,8,8);
+                } else if(icon==6) {
+                    g.DrawLines(pen,new[]{new Point(7,28),new Point(16,5),new Point(26,28)});
+                    g.DrawLine(pen,11,19,22,19);
+                    g.DrawLine(pen,4,28,11,28);g.DrawLine(pen,22,28,30,28);
                 } else {
                     for(int i=0;i<3;i++) {
                         int x=i==1?21:10,y=7+i*10;
@@ -121,6 +125,8 @@ namespace Kettler {
                 L.T("Przeciągnij granicę lub dorysuj obszar","Drag a border or draw an area"),()=>BeginEdit(1,8));
             Choice(2,L.T("Zmień rodzaj terenu","Change terrain"),
                 L.T("Obecnie  ·  ","Current  ·  ")+TerrainName(n.Read("terrain")),()=>BeginEdit(TerrainPage,0));
+            Choice(6,L.T("Napis na mapie","Map lettering"),
+                L.T("Ułóż nazwę na łuku lub odtwórz tło","Curve a name or restore the background"),EditLettering);
             Choice(3,L.T("Maluj cieniowanie","Paint shading"),
                 L.T("Rozjaśnij lub przyciemnij grafikę","Lighten or darken the artwork"),()=>BeginEdit(1,7));
             Choice(4,L.T("Rozmieść obiekty","Place objects"),
